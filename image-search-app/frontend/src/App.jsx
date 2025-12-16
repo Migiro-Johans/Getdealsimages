@@ -11,7 +11,7 @@ function App() {
   const filteredImages = useMemo(() => {
     if (!searchTerm) return images;
     const lowerTerm = searchTerm.toLowerCase();
-    return images.filter(img => img.toLowerCase().includes(lowerTerm));
+    return images.filter(img => (img?.name || '').toLowerCase().includes(lowerTerm));
   }, [images, searchTerm]);
 
   return (
@@ -42,7 +42,7 @@ function App() {
         )}
 
         {!loading && !error && filteredImages.map((img) => (
-          <ImageCard key={img} filename={img} />
+          <ImageCard key={img.key || img.name} image={img} />
         ))}
       </main>
     </div>

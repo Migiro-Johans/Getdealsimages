@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 
-const ImageCard = ({ filename }) => {
+const ImageCard = ({ image }) => {
     const [loaded, setLoaded] = useState(false);
-    const imageUrl = `http://127.0.0.1:5000/images/${filename}`;
+    const imageUrl = image?.url;
+    const filename = image?.name;
 
     return (
         <div className="image-card">
